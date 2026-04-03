@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>متجر تطبيقات رويال نت</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&family=Reem+Kufi:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+:root {
+    --bg-gradient: linear-gradient(135deg, #e0eafc, #cfdef3, #e2e2e2);
+    --card-bg: rgba(255, 255, 255, 0.5);
+    --text-color: #2c3e50;
+    --nav-color: #1a2a6c;
+    --btn-bg: #1a2a6c;
+    --btn-text: #ffffff;
+}
+
+body.dark-mode {
+    --bg-gradient: linear-gradient(135deg, #0f172a, #1e293b, #0f172a);
+    --card-bg: rgba(255, 255, 255, 0.08);
+    --text-color: #f1f5f9;
+    --nav-color: #38bdf8;
+    --btn-bg: #38bdf8;
+    --btn-text: #0f172a;
+}
+
+body {
+    margin: 0;
+    font-family: 'Cairo', sans-serif;
+    background: var(--bg-gradient);
+    background-size: 300% 300%;
+    animation: bgMove 12s infinite alternate;
+    color: var(--text-color);
+    transition: all 0.5s ease;
+    padding-bottom: 50px;
+}
+
+@keyframes bgMove { 0% {background-position: 0% 50%;} 100% {background-position: 100% 50%;} }
+
+.header-controls {
+    display: flex;
+    justify-content: space-between;
+    padding: 15px;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.back-btn {
+    text-decoration: none;
+    color: var(--text-color);
+    background: var(--card-bg);
+    padding: 8px 18px;
+    border-radius: 14px;
+    font-weight: bold;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255,255,255,0.1);
+}
+
+.theme-toggle {
+    width: 45px;
+    height: 45px;
+    background: var(--card-bg);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255,255,255,0.1);
+}
+
+.navbar {
+    text-align: center;
+    font-family: 'Reem Kufi', sans-serif;
+    font-size: clamp(24px, 6vw, 34px);
+    margin: 10px 0 30px;
+    color: var(--nav-color);
+}
+
+.section { padding: 0 15px; margin-bottom: 35px; }
+
+.section h3 {
+    border-right: 5px solid var(--nav-color);
+    padding-right: 12px;
+    font-size: 19px;
+    margin-bottom: 18px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(115px, 1fr));
+    gap: 15px;
+}
+
+.card {
+    background: var(--card-bg);
+    border-radius: 24px;
+    padding: 15px 10px;
+    text-align: center;
+    backdrop-filter: blur(15px);
+    border: 1px solid rgba(255,255,255,0.15);
+    transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.card:hover { transform: translateY(-8px); }
+
+.card img {
+    width: 58px;
+    height: 58px;
+    border-radius: 15px;
+    margin-bottom: 8px;
+    object-fit: cover;
+    background: white;
+    padding: 2px;
+}
+
+.card p {
+    font-size: 13px;
+    margin: 5px 0 12px;
+    font-weight: 700;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.download-link {
+    display: block;
+    background: var(--btn-bg);
+    color: var(--btn-text);
+    padding: 7px;
+    border-radius: 12px;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 900;
+    transition: transform 0.2s;
+}
+
+.download-link:active { transform: scale(0.95); }
+
+#toast {
+    visibility: hidden;
+    min-width: 280px;
+    background-color: #e74c3c;
+    color: #fff;
+    text-align: center;
+    border-radius: 15px;
+    padding: 16px;
+    position: fixed;
+    z-index: 2000;
+    left: 50%;
+    bottom: 30px;
+    transform: translateX(-50%);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+
+#toast.show { visibility: visible; animation: fadeInUp 0.5s, fadeOut 0.5s 2.5s forwards; }
+
+@keyframes fadeInUp { from { bottom: 0; opacity: 0; } to { bottom: 30px; opacity: 1; } }
+@keyframes fadeOut { from { bottom: 30px; opacity: 1; } to { bottom: 0; opacity: 0; } }
+</style>
+</head>
+
+<body class="dark-mode"> 
+<div id="toast">⚠️ لا يتوفر اتصال بالإنترنت!</div>
+
+<div class="header-controls">
+    <a href="index.html" class="back-btn"><i class="fa-solid fa-chevron-right"></i> رجوع</a>
+    <div class="theme-toggle" id="themeBtn">
+        <i class="fa-solid fa-sun" id="themeIcon"></i>
+    </div>
+</div>
+
+<div class="navbar">📱 متجر تطبيقات رويال</div>
+
+<div class="section">
+    <h3>📿 تطبيقات إسلامية</h3>
+    <div class="grid">
+        <div class="card"><img src="https://cdn-icons-png.flaticon.com/512/2950/2950742.png"><p>القرآن</p><a href="https://play.google.com/store/apps/details?id=com.simppro.quran.offline" class="download-link">تحميل</a></div>
+        <div class="card"><img src="https://play-lh.googleusercontent.com/yFv9D2_6E6p_mKez-h_F25975YmC81GvE3e9y1fF8Y_yD0E8N0-R2vA_YqYvA"><p>وحي</p><a href="https://play.google.com/store/apps/details?id=com.logicdev.quran_reader" class="download-link">تحميل</a></div>
+        <div class="card"><img src="https://play-lh.googleusercontent.com/I_v0o3Yy4Y0u3Yy4Y0u3Yy4Y0u3Yy4Y0u3Yy4Y0u3Yy4Y0u3Yy4Y0u3Yy4Y0u3Yy4Y0"><p>آية</p><a href="https://play.google.com/store/apps/details?id=com.ayah" class="download-link">تحميل</a></div>
+        <div class="card"><img src="https://cdn-icons-png.flaticon.com/512/5778/5778439.png"><p>أذكاري</p><a href="https://play.google.com/store/apps/details?id=com.mbh.azkari" class="download-link">تحميل</a></div>
+    </div>
+</div>
+
+<div class="section">
+    <h3>💬 التواصل والاجتماعي</h3>
+    <div class="grid">
+        <div class="card"><img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg"><p>واتساب</p><a href="https://play.google.com/store/apps/details?id=com.whatsapp" class="download-link">تحميل</a></div>
+        <div class="card"><img src="https://upload.wikimedia.org/wikipedia/commons/8/82/Telegram_logo.svg"><p>تيلغرام</p><a href="https://play.google.com/store/apps/details?id=org.telegram.messenger" class="download-link">تحميل</a></div>
+        <div class="card"><img src="https://upload.wikimedia.org/wikipedia/commons/a/a5/Instagram_icon.png"><p>انستقرام</p><a href="https://play.google.com/store/apps/details?id=com.instagram.android" class="download-link">تحميل</a></div>
+        <div class="card"><img src="https://upload.wikimedia.org/wikipedia/commons/b/b8/2021_Facebook_icon.svg"><p>فيسبوك</p><a href="https://play.google.com/store/apps/details?id=com.facebook.katana" class="download-link">تحميل</a></div>
+        <div class="card"><img src="https://upload.wikimedia.org/wikipedia/commons/b/be/Facebook_Messenger_logo_2020.svg"><p>ماسنجر</p><a href="https://play.google.com/store/apps/details?id=com.facebook.orca" class="download-link">تحميل</a></div>
+        <div class="card"><img src="https://upload.wikimedia.org/wikipedia/en/a/ad/Snapchat_logo.svg"><p>سناب</p><a href="https://play.google.com/store/apps/details?id=com.snapchat.android" class="download-link">تحميل</a></div>
+        <div class="card"><img src="https://upload.wikimedia.org/wikipedia/commons/0/09/YouTube_full-color_icon_%282017%29.svg"><p>يوتيوب</p><a href="https://play.google.com/store/apps/details?id=com.google.android.youtube" class="download-link">تحميل</a></div>
+        <div class="card"><img src="https://upload.wikimedia.org/wikipedia/en/a/a9/TikTok_logo.svg"><p>تيك توك</p><a href="https://play.google.com/store/apps/details?id=com.zhiliaoapp.musically" class="download-link">تحميل</a></div>
+    </div>
+</div>
+
+<div class="section">
+    <h3>🤖 الذكاء الاصطناعي والمتصفحات</h3>
+    <div class="grid">
+        <div class="card"><img src="https://upload.wikimedia.org/wikipedia/commons/0/04/ChatGPT_logo.svg"><p>ChatGPT</p><a href="https://play.google.com/store/apps/details?id=com.openai.chatgpt" class="download-link">تحميل</a></div>
+        <div class="card"><img src="https://upload.wikimedia.org/wikipedia/commons/8/8a/Google_Gemini_logo.svg"><p>Gemini</p><a href="https://play.google.com/store/apps/details?id=com.google.android.apps.bard" class="download-link">تحميل</a></div>
+        <div class="card"><img src="https://asset.brandfetch.io/idf3_F9KAt/id9_T-L8L8.png"><p>DeepSeek</p><a href="https://play.google.com/store/apps/details?id=com.deepseek.chat" class="download-link">تحميل</a></div>
+        <div class="card"><img src="https://upload.wikimedia.org/wikipedia/commons/8/87/Google_Chrome_icon.png"><p>Chrome</p><a href="https://play.google.com/store/apps/details?id=com.android.chrome" class="download-link">تحميل</a></div>
+    </div>
+</div>
+
+<div class="section">
+    <h3>📥 أدوات التحميل والسرعة</h3>
+    <div class="grid">
+        <div class="card"><img src="https://www.snaptube.com/img/snaptube_logo.png"><p>SnapTube</p><a href="#" class="download-link">تحميل</a></div>
+        <div class="card"><img src="https://play-lh.googleusercontent.com/R_W9Z3O_K-6u0S_v7S0Xv7"><p>ADM</p><a href="https://play.google.com/store/apps/details?id=com.dv.adm" class="download-link">تحميل</a></div>
+        <div class="card"><img src="https://upload.wikimedia.org/wikipedia/commons/d/d4/Ookla_Speedtest_Logo.svg"><p>Speedtest</p><a href="https://play.google.com/store/apps/details?id=org.zwanoo.android.speedtest" class="download-link">تحميل</a></div>
+        <div class="card"><img src="https://play-lh.googleusercontent.com/9796Y8O_J1G_v7S0Xv7"><p>Fast</p><a href="https://play.google.com/store/apps/details?id=com.netflix.Speedtest" class="download-link">تحميل</a></div>
+    </div>
+</div>
+
+<div class="section">
+    <h3>🎬 التصميم والترفيه</h3>
+    <div class="grid">
+        <div class="card"><img src="https://upload.wikimedia.org/wikipedia/commons/3/39/CapCut_logo.svg"><p>CapCut</p><a href="https://play.google.com/store/apps/details?id=com.lemon.lvoverseas" class="download-link">تحميل</a></div>
+        <div class="card"><img src="https://upload.wikimedia.org/wikipedia/commons/d/d4/PicsArt_logo.svg"><p>PicsArt</p><a href="https://play.google.com/store/apps/details?id=com.picsart.studio" class="download-link">تحميل</a></div>
+        <div class="card"><img src="https://upload.wikimedia.org/wikipedia/commons/0/05/MX_Player_logo.svg"><p>MX Player</p><a href="#" class="download-link">تحميل</a></div>
+        <div class="card"><img src="https://genraltv.dev/wp-content/uploads/2023/10/cropped-genral-logo.png"><p>جنرال برو</p><a href="https://genraltv.dev/" class="download-link">تحميل</a></div>
+    </div>
+</div>
+
+<div class="section">
+    <h3>🧰 أدوات متنوعة</h3>
+    <div class="grid">
+        <div class="card"><img src="https://play-lh.googleusercontent.com/39S5_W9Z3O_K-6u0S_v7S0Xv7"><p>Yemen 4G</p><a href="https://play.google.com/store/apps/details?id=com.telecom.yemen4g" class="download-link">تحميل</a></div>
+        <div class="card"><img src="https://upload.wikimedia.org/wikipedia/commons/e/e0/AdGuard_logo.svg"><p>AdGuard</p><a href="#" class="download-link">تحميل</a></div>
+        <div class="card"><img src="https://cdn-icons-png.flaticon.com/512/2454/2454282.png"><p>الصرف</p><a href="https://play.google.com/store/apps/details?id=com.exchange.zico.exchange_rates_yemen" class="download-link">تحميل</a></div>
+        <div class="card"><img src="https://cdn-icons-png.flaticon.com/512/4350/4350106.png"><p>كاشف</p><a href="https://play.google.com/store/apps/details?id=com.yemen.numberphoneplus" class="download-link">تحميل</a></div>
+        <div class="card"><img src="https://baitynet.net/favicon.ico"><p>بيتي</p><a href="https://baitynet.net/" class="download-link">فتح</a></div>
+    </div>
+</div>
+
+<script>
+    const themeBtn = document.getElementById('themeBtn');
+    const themeIcon = document.getElementById('themeIcon');
+    
+    themeBtn.addEventListener('click', () => {
+        document.body.classList.toggle('dark-mode');
+        const isDark = document.body.classList.contains('dark-mode');
+        themeIcon.className = isDark ? 'fa-solid fa-sun' : 'fa-solid fa-moon';
+        localStorage.setItem('theme', isDark ? 'dark' : 'light');
+    });
+
+    const links = document.querySelectorAll('.download-link');
+    const toast = document.getElementById('toast');
+
+    links.forEach(link => {
+        link.addEventListener('click', function(e) {
+            if (!navigator.onLine && this.getAttribute('href') !== "#") {
+                e.preventDefault();
+                toast.className = "show";
+                setTimeout(() => { toast.className = toast.className.replace("show", ""); }, 3000);
+            }
+        });
+    });
+</script>
+
+</body>
+</html>

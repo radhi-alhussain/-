@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>رويال نت</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&family=Reem+Kufi:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+:root {
+    /* الوضع الفاتح الافتراضي */
+    --bg-gradient: linear-gradient(135deg, #e0eafc, #cfdef3, #e2e2e2);
+    --card-bg: rgba(255, 255, 255, 0.5);
+    --text-color: #2c3e50;
+    --nav-color: #1a2a6c;
+    --vip-color: #b21f1f;
+    --card-shadow: rgba(0, 0, 0, 0.1);
+}
+
+/* فئة الوضع الليلي اليدوي */
+body.dark-mode {
+    --bg-gradient: linear-gradient(135deg, #0f172a, #1e293b, #0f172a);
+    --card-bg: rgba(255, 255, 255, 0.08);
+    --text-color: #f1f5f9;
+    --nav-color: #f8fafc;
+    --vip-color: #38bdf8;
+    --card-shadow: rgba(0, 0, 0, 0.4);
+}
+
+body {
+    margin: 0;
+    font-family: 'Cairo', sans-serif;
+    background: var(--bg-gradient);
+    background-size: 300% 300%;
+    animation: bgMove 12s infinite alternate;
+    min-height: 100vh;
+    color: var(--text-color);
+    transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes bgMove {
+    0% { background-position: 0% 50%; }
+    100% { background-position: 100% 50%; }
+}
+
+/* زر الوضع الليلي */
+.theme-toggle {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: var(--card-bg);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: var(--text-color);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 20px;
+    z-index: 1000;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+.theme-toggle:hover {
+    transform: rotate(30deg) scale(1.1);
+}
+
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(20px); filter: blur(5px); }
+    to { opacity: 1; transform: translateY(0); filter: blur(0); }
+}
+
+.navbar {
+    text-align: center;
+    padding: 50px 20px 30px;
+    font-size: clamp(32px, 8vw, 42px);
+    font-family: 'Reem Kufi', sans-serif;
+    color: var(--nav-color);
+    animation: fadeInUp 0.8s ease forwards;
+}
+
+.sections {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(165px, 1fr));
+    gap: 20px;
+    padding: 20px;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.card {
+    background: var(--card-bg);
+    backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 28px;
+    padding: 35px 20px;
+    text-align: center;
+    color: var(--text-color);
+    text-decoration: none;
+    opacity: 0;
+    animation: fadeInUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    transition: all 0.4s ease;
+}
+
+.card:nth-child(1) { animation-delay: 0.1s; }
+.card:nth-child(2) { animation-delay: 0.2s; }
+.card:nth-child(3) { animation-delay: 0.3s; }
+.card:nth-child(4) { animation-delay: 0.4s; }
+
+.card:hover {
+    transform: translateY(-10px);
+    background: rgba(255, 255, 255, 0.2);
+    box-shadow: 0 15px 35px var(--card-shadow);
+}
+
+.card i { font-size: 50px; margin-bottom: 15px; }
+
+.footer {
+    text-align: center;
+    padding: 40px;
+    animation: fadeInUp 1s ease 0.6s forwards;
+    opacity: 0;
+}
+
+.vip-name {
+    font-weight: 900;
+    font-size: 24px;
+    color: var(--vip-color);
+    margin-top: 10px;
+    display: inline-block;
+}
+
+.fa-crown { animation: pulse 2s infinite; margin-right: 5px; }
+@keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.2); } }
+</style>
+</head>
+
+<body>
+
+<div class="theme-toggle" id="themeBtn">
+    <i class="fa-solid fa-moon" id="themeIcon"></i>
+</div>
+
+<div class="navbar">🌐 رويال نت 🌐</div>
+
+<div class="sections">
+    <a class="card" href="http://10.1.10.1/index.html">
+        <i class="fa-solid fa-wallet" style="color: #4ade80;"></i>
+        <span>رصيدي</span>
+    </a>
+    <a class="card" href="https://royal.shabakaty.site/home/">
+        <i class="fa-solid fa-coins" style="color: #fbbf24;"></i>
+        <span>نقاطي</span>
+    </a>
+    <a class="card" href="https://yalla-shoot.mov/">
+        <i class="fa-solid fa-futbol" style="color: #60a5fa;"></i>
+        <span>مباريات اليوم</span>
+    </a>
+    <a class="card" href="apps.html">
+        <i class="fa-solid fa-mobile-screen" style="color: #f472b6;"></i>
+        <span>التطبيقات</span>
+    </a>
+</div>
+
+<div class="footer">
+    <div>إدارة و إعداد</div>
+    <div class="vip-name">راضي الحسين <i class="fa-solid fa-crown"></i></div>
+</div>
+
+<script>
+    const themeBtn = document.getElementById('themeBtn');
+    const themeIcon = document.getElementById('themeIcon');
+    const body = document.body;
+
+    // التحقق من التفضيل المحفوظ سابقاً
+    if (localStorage.getItem('theme') === 'dark') {
+        body.classList.add('dark-mode');
+        themeIcon.classList.replace('fa-moon', 'fa-sun');
+    }
+
+    themeBtn.addEventListener('click', () => {
+        body.classList.toggle('dark-mode');
+        
+        if (body.classList.contains('dark-mode')) {
+            themeIcon.classList.replace('fa-moon', 'fa-sun');
+            localStorage.setItem('theme', 'dark');
+        } else {
+            themeIcon.classList.replace('fa-sun', 'fa-moon');
+            localStorage.setItem('theme', 'light');
+        }
+    });
+</script>
+
+</body>
+</html>
